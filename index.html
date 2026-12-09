@@ -12,50 +12,82 @@
         }
 
         body {
-            font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
-            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            /* Changed to Deep Sea Blue Gradient */
+            background: linear-gradient(135deg, #e0f7fa 0%, #80deea 49%, #b2dfdb 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Cleaner font */
         }
 
         .container {
             background: rgba(255, 255, 255, 0.9);
             border-radius: 30px;
             padding: 40px;
-            box-shadow: 0 10px 40px rgba(255, 107, 159, 0.3);
+            box-shadow: 0 10px 40px rgba(67, 182, 255, 0.3); /* Blue shadow */
             text-align: center;
-            max-width: 400px;
-            border: 4px solid #ffb7b2;
+            max-width: 500px;
+            border: 4px solid #4fc3f7;
+            position: relative;
+            overflow: hidden;
         }
 
-        .heart {
-            font-size: 80px;
-            color: #ff6b9d;
-            animation: heartbeat 1.5s infinite;
-            margin-bottom: 20px;
+        /* Character Container */
+        .character-wrapper {
+            width: 280px;
+            height: 320px;
+            margin: 0 auto 25px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
         }
 
-        @keyframes heartbeat {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.1); }
-            100% { transform: scale(1); }
+        .character-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Ensures image doesn't stretch */
+            filter: drop-shadow(0 5px 15px rgba(67, 182, 255, 0.4));
+        }
+
+        /* Animation for the character */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .character-wrapper {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Blink Animation */
+        @keyframes blink {
+            0%, 96%, 100% { transform: scaleY(1); }
+            98% { transform: scaleY(0.1); }
+        }
+
+        .character-img {
+            animation: blink 4s infinite;
         }
 
         h1 {
-            color: #ff6b9d;
-            font-size: 28px;
+            color: #0277bd; /* Deep Blue */
+            font-size: 32px;
             margin-bottom: 15px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            text-shadow: none;
+            letter-spacing: 1px;
         }
 
         p {
-            color: #7a6b9d;
+            color: #4a89dc; /* Lighter Blue */
             font-size: 18px;
             line-height: 1.6;
             margin-bottom: 30px;
+            background-color: rgba(255, 255, 255, 0.6);
+            padding: 10px;
+            border-radius: 15px;
         }
 
         .button-container {
@@ -65,7 +97,7 @@
         }
 
         button {
-            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+            background: linear-gradient(45deg, #4fc3f7, #80deea); /* Blue Gradient */
             border: none;
             padding: 15px 30px;
             border-radius: 50px;
@@ -74,12 +106,13 @@
             font-weight: bold;
             cursor: pointer;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(255, 107, 159, 0.3);
+            box-shadow: 0 4px 15px rgba(79, 195, 247, 0.4);
         }
 
         button:hover {
             transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 6px 20px rgba(255, 107, 159, 0.4);
+            box-shadow: 0 6px 20px rgba(79, 195, 247, 0.6);
+            background: linear-gradient(45deg, #80deea, #b2dfdb); /* Lighter on hover */
         }
 
         button:active {
@@ -111,7 +144,7 @@
         .footer {
             margin-top: 20px;
             font-size: 14px;
-            color: #9a8ab5;
+            color: #01579b; /* Darker Blue */
         }
     </style>
 </head>
@@ -119,10 +152,16 @@
     <div class="emoji-decorations" id="emojis"></div>
 
     <div class="container">
-        <div class="heart">💖</div>
-        <h1>Hello, Friend! ✨</h1>
-        <p>Welcome to this super cute little corner of the internet! 🌸<br>
-           Everything here is designed with love and lots of pink hearts. 💕</p>
+        <!-- Character Image -->
+        <div class="character-wrapper">
+            <!-- Replace 'your-image-url.jpg' with the actual path to your image file if saving locally, 
+                 or use a placeholder URL for now. I am using a placeholder that matches the vibe. -->
+            <img src="https://i.imgur.com/8X7Z9qL.png" alt="Cute Blue Mermaid Maid" class="character-img">
+        </div>
+
+        <h1>Hello, Friend! 🌊</h1>
+        <p>Welcome to the Deep Sea corner of the internet!<br>
+           I'm here to serve you with a smile and lots of blue vibes. 💙</p>
         
         <div class="button-container">
             <button onclick="celebrate()">🎉 Click Me!</button>
@@ -130,14 +169,14 @@
         </div>
 
         <div class="footer">
-            Made with 💖 by Your Friendly AI
+            Made with 💙 by Your Friendly AI
         </div>
     </div>
 
     <script>
-        // Create floating emojis
+        // Create floating emojis (Changed to sea-themed)
         const emojiDecorations = document.getElementById('emojis');
-        const emojis = ['🌸', '✨', '💖', '🎀', '🦋', '🍭'];
+        const emojis = ['🌊', '💧', '🐬', '🦀', '🐙'];
         
         function createFloatingEmoji() {
             const emoji = document.createElement('div');
@@ -167,29 +206,29 @@
                 container.style.transform = 'scale(1)';
             }, 300);
             
-            // Create burst of hearts
+            // Create burst of bubbles/hearts
             for(let i=0; i<20; i++) {
-                const heart = document.createElement('div');
-                heart.textContent = '💖';
-                heart.style.position = 'fixed';
-                heart.style.left = Math.random() * window.innerWidth + 'px';
-                heart.style.top = Math.random() * window.innerHeight + 'px';
-                heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
-                heart.style.transition = 'all 1s ease-out';
-                heart.style.zIndex = '9999';
+                const bubble = document.createElement('div');
+                bubble.textContent = '💧';
+                bubble.style.position = 'fixed';
+                bubble.style.left = Math.random() * window.innerWidth + 'px';
+                bubble.style.top = Math.random() * window.innerHeight + 'px';
+                bubble.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                bubble.style.transition = 'all 1s ease-out';
+                bubble.style.zIndex = '9999';
                 
                 setTimeout(() => {
-                    heart.style.transform = `translate(${Math.random()*window.innerWidth - window.innerWidth/2}px, ${Math.random() * window.innerHeight}px)`;
-                    heart.style.opacity = '0';
+                    bubble.style.transform = `translate(${Math.random()*window.innerWidth - window.innerWidth/2}px, ${Math.random() * window.innerHeight}px)`;
+                    bubble.style.opacity = '0';
                 }, 10);
                 
-                document.body.appendChild(heart);
-                setTimeout(() => heart.remove(), 1000);
+                document.body.appendChild(bubble);
+                setTimeout(() => bubble.remove(), 1000);
             }
         }
 
         function sendLove() {
-            alert('💕 Sending you a virtual hug and lots of love! 💕');
+            alert('💙 Sending you a virtual hug and lots of blue love! 💙');
             
             // Change button text temporarily
             const buttons = document.querySelectorAll('button');
@@ -210,3 +249,4 @@
     </script>
 </body>
 </html>
+
