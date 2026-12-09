@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Local Qwen Design</title>
+    <title>Cute Qwen Design</title>
     <style>
         * {
             margin: 0;
@@ -48,26 +48,28 @@
         .character-img {
             width: 100%;
             height: 100%;
-            object-fit: contain; /* Keeps aspect ratio */
+            object-fit: contain; 
             filter: drop-shadow(0 5px 15px rgba(67, 182, 255, 0.4));
         }
 
+        /* SLOWED DOWN FLOAT ANIMATION */
         @keyframes float {
             0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
+            50% { transform: translateY(-5px); } /* Reduced movement distance */
         }
 
         .character-wrapper {
-            animation: float 3s ease-in-out infinite;
+            animation: float 6s ease-in-out infinite; /* Slowed from 3s to 6s */
         }
 
+        /* SLOWED DOWN BLINK ANIMATION */
         @keyframes blink {
-            0%, 96%, 100% { transform: scaleY(1); }
-            98% { transform: scaleY(0.1); }
+            0%, 98%, 100% { transform: scaleY(1); }
+            99% { transform: scaleY(0.1); } /* Longer pause between blinks */
         }
 
         .character-img {
-            animation: blink 4s infinite;
+            animation: blink 8s infinite; /* Slowed from 4s to 8s */
         }
 
         h1 {
@@ -83,7 +85,6 @@
             font-size: 18px;
             line-height: 1.6;
             margin-bottom: 30px;
-            /* Added background to make text readable over the image */
             background-color: rgba(255, 255, 255, 0.7); 
             padding: 15px;
             border-radius: 15px;
@@ -132,7 +133,7 @@
         .floating-emoji {
             position: absolute;
             font-size: 24px;
-            animation: float ${Math.random() * 5 + 3}s linear infinite;
+            animation: float ${Math.random() * 5 + 3}s linear infinite; /* Kept slow */
         }
 
         @keyframes float {
@@ -153,12 +154,11 @@
     <div class="container">
         <!-- Character Image -->
         <div class="character-wrapper">
-            <!-- Using a placeholder URL. Replace with your local file if saved as 'mermaid.png' -->
             <img src="Gemini_Generated_Image_wkuolvwkuolvwkuo.png" alt="Cute Blue Mermaid Maid" class="character-img">
         </div>
 
         <h1>Hello, Friend! 🌊</h1>
-        <p>I'm DeepSeek-chan! Welcome to the Deep Sea corner of the internet!<br>
+        <p>I'm Deepseek-chan! Welcome to the open source corner of the internet!<br>
            I'm here to serve you with a smile and lots of qwen vibes. 💙</p>
         
         <div class="button-container">
@@ -167,7 +167,7 @@
         </div>
 
         <div class="footer">
-            Made with 💙 by Your Friendly local Qwen AI
+            Made with 💙 by Your Friendly AI
         </div>
     </div>
 
@@ -181,9 +181,9 @@
             emoji.classList.add('floating-emoji');
             emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
             
-            // Random position and animation duration
+            // Random position and animation duration (kept slow)
             emoji.style.left = Math.random() * 100 + 'vw';
-            emoji.style.animationDuration = (Math.random() * 5 + 3) + 's';
+            emoji.style.animationDuration = (Math.random() * 5 + 3) + 's'; 
             emoji.style.fontSize = (Math.random() * 20 + 20) + 'px';
             
             emojiDecorations.appendChild(emoji);
@@ -204,7 +204,7 @@
                 container.style.transform = 'scale(1)';
             }, 300);
             
-            // Create burst of bubbles/hearts
+            // Create burst of bubbles/hearts (slowed down slightly for effect)
             for(let i=0; i<20; i++) {
                 const bubble = document.createElement('div');
                 bubble.textContent = '💧';
@@ -212,7 +212,7 @@
                 bubble.style.left = Math.random() * window.innerWidth + 'px';
                 bubble.style.top = Math.random() * window.innerHeight + 'px';
                 bubble.style.fontSize = (Math.random() * 30 + 20) + 'px';
-                bubble.style.transition = 'all 1s ease-out';
+                bubble.style.transition = 'all 1.5s ease-out'; // Slowed transition
                 bubble.style.zIndex = '9999';
                 
                 setTimeout(() => {
@@ -221,14 +221,13 @@
                 }, 10);
                 
                 document.body.appendChild(bubble);
-                setTimeout(() => bubble.remove(), 1000);
+                setTimeout(() => bubble.remove(), 1500); // Slowed removal time
             }
         }
 
         function sendLove() {
             alert('💙 Sending you a virtual hug and lots of blue love! 💙');
             
-            // Change button text temporarily
             const buttons = document.querySelectorAll('button');
             buttons.forEach(btn => {
                 btn.textContent = '❤️';
