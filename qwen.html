@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cute Design</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(255, 107, 159, 0.3);
+            text-align: center;
+            max-width: 400px;
+            border: 4px solid #ffb7b2;
+        }
+
+        .heart {
+            font-size: 80px;
+            color: #ff6b9d;
+            animation: heartbeat 1.5s infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        h1 {
+            color: #ff6b9d;
+            font-size: 28px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        p {
+            color: #7a6b9d;
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        button {
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 159, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 107, 159, 0.4);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        .emoji-decorations {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .floating-emoji {
+            position: absolute;
+            font-size: 24px;
+            animation: float ${Math.random() * 5 + 3}s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #9a8ab5;
+        }
+    </style>
+</head>
+<body>
+    <div class="emoji-decorations" id="emojis"></div>
+
+    <div class="container">
+        <div class="heart">💖</div>
+        <h1>Hello, Friend! ✨</h1>
+        <p>Welcome to this super cute little corner of the internet! 🌸<br>
+           Everything here is designed with love and lots of pink hearts. 💕</p>
+        
+        <div class="button-container">
+            <button onclick="celebrate()">🎉 Click Me!</button>
+            <button onclick="sendLove()">💌 Send Love</button>
+        </div>
+
+        <div class="footer">
+            Made with 💖 by Your Friendly AI
+        </div>
+    </div>
+
+    <script>
+        // Create floating emojis
+        const emojiDecorations = document.getElementById('emojis');
+        const emojis = ['🌸', '✨', '💖', '🎀', '🦋', '🍭'];
+        
+        function createFloatingEmoji() {
+            const emoji = document.createElement('div');
+            emoji.classList.add('floating-emoji');
+            emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            
+            // Random position and animation duration
+            emoji.style.left = Math.random() * 100 + 'vw';
+            emoji.style.animationDuration = (Math.random() * 5 + 3) + 's';
+            emoji.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            
+            emojiDecorations.appendChild(emoji);
+            
+            // Remove after animation
+            setTimeout(() => {
+                emoji.remove();
+            }, 8000);
+        }
+
+        // Create emojis periodically
+        setInterval(createFloatingEmoji, 500);
+
+        function celebrate() {
+            const container = document.querySelector('.container');
+            container.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                container.style.transform = 'scale(1)';
+            }, 300);
+            
+            // Create burst of hearts
+            for(let i=0; i<20; i++) {
+                const heart = document.createElement('div');
+                heart.textContent = '💖';
+                heart.style.position = 'fixed';
+                heart.style.left = Math.random() * window.innerWidth + 'px';
+                heart.style.top = Math.random() * window.innerHeight + 'px';
+                heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                heart.style.transition = 'all 1s ease-out';
+                heart.style.zIndex = '9999';
+                
+                setTimeout(() => {
+                    heart.style.transform = `translate(${Math.random()*window.innerWidth - window.innerWidth/2}px, ${Math.random() * window.innerHeight}px)`;
+                    heart.style.opacity = '0';
+                }, 10);
+                
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 1000);
+            }
+        }
+
+        function sendLove() {
+            alert('💕 Sending you a virtual hug and lots of love! 💕');
+            
+            // Change button text temporarily
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(btn => {
+                btn.textContent = '❤️';
+                setTimeout(() => {
+                    if (btn.textContent === '❤️') {
+                        btn.textContent = btn.id.includes('celebrate') ? '🎉 Click Me!' : '💌 Send Love';
+                    }
+                }, 1000);
+            });
+        }
+
+        // Add some initial floating emojis
+        for(let i=0; i<5; i++) {
+            createFloatingEmoji();
+        }
+    </script>
+</body>
+</html>
